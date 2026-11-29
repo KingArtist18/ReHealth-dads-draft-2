@@ -30,3 +30,89 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ===================================================================
+   ReHealth Dads standard CTA section (approved by Paul for all pages)
+   Desktop: 96px top, 32px heading→copy, 32px copy→button, 96px bottom
+   Mobile (760px and below): 48 / 24 / 24 / 48
+   Height comes from content + padding. No fixed or 100vh height.
+   Classes are prefixed "rh-cta" so they don't clash with existing styles.
+   =================================================================== */
+
+/* Colours are scoped to the CTA so the site's existing :root variables are untouched */
+.rh-cta {
+  --blue: #1F5A92;
+  --green: #357B58;
+  --navy: #1D4268;
+  --charcoal: #222;
+  --copper: #B87333;
+  background: linear-gradient(to bottom, #F6F4F0 55%, #ECEAE5); /* warm off-white gradient */
+  color: var(--charcoal);
+  /* Poppins only (already loaded site-wide through next/font) */
+  font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
+}
+
+/* Centred column; top/bottom padding 96px on desktop */
+.rh-cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 96px clamp(24px, 5vw, 72px);
+}
+
+/* Heading: Poppins SemiBold 600, 32px (phones) → 52px (wide), navy #1D4268 */
+.rh-cta h2 {
+  margin: 0;
+  color: var(--navy);
+  font-weight: 600;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Supporting copy: Poppins Regular 400, 16px → 19px, charcoal, max 58ch, 32px below heading */
+.rh-cta p {
+  margin: 32px 0 0;
+  max-width: 58ch;
+  font-weight: 400;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.6;
+}
+
+/* Button: pill, 52px tall, 28px side padding, SemiBold 16px, white on blue, 32px below copy */
+.rh-cta-btn {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font: 600 16px/1.2 var(--font-poppins), Poppins, sans-serif;
+  text-decoration: none;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), background-color 250ms ease, box-shadow 250ms ease;
+}
+/* Keyboard focus ring: 3px copper */
+.rh-cta-btn:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+/* Shrinks slightly when pressed */
+.rh-cta-btn:active { transform: scale(.97); }
+/* Hover (mouse devices only): turns green #357B58 with a soft shadow, 250ms */
+@media (hover: hover) and (pointer: fine) {
+  .rh-cta-btn:hover { background: var(--green); box-shadow: 0 6px 18px rgba(53, 123, 88, .25); }
+  .rh-cta-btn:active { box-shadow: none; }
+}
+
+/* Desktop: keep the heading on the two lines Paul approved */
+@media (min-width: 761px) {
+  .rh-cta .ln { display: block; white-space: nowrap; }
+}
+
+/* Mobile (760px and below): 48 / 24 / 24 / 48 spacing, full-width button */
+@media (max-width: 760px) {
+  .rh-cta-inner { padding: 48px 24px; }
+  .rh-cta p { margin-top: 24px; }
+  .rh-cta-btn { width: 100%; margin-top: 24px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+}

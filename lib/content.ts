@@ -193,6 +193,7 @@ export const REBUILD = {
     ],
     points: [
       { title: "We figure out what actually needs your attention", text: "Your health, relationships, home life, career, finances, and personal growth are connected. We focus on the areas that matter most to you right now." },
+      { title: "We start with something manageable", text: "Instead of trying to overhaul your entire life, we identify manageable changes you can actually follow through on." },
       { title: "When life changes, the plan changes", text: "Work gets busy. Kids need you. Plans change. We adapt instead of treating those realities like failures." },
       { title: "We build on what’s working", text: "Every small win gives you something to build on. Over time, those wins create momentum, confidence, and meaningful change." },
     ],

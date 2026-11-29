@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 function Check() {
   return (
-    <svg viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 text-brand-green" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </svg>
   );
@@ -90,30 +90,34 @@ export default function RebuildPage() {
 
       {/* Right for you */}
       <Section tone="white">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <Reveal>
-            <p className="eyebrow">Is this you?</p>
-            <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-4xl">{r.rightForYou.title}</h2>
-            <p className="mt-5 text-lg">{r.rightForYou.intro}</p>
-            <p className="mt-6 text-brand-charcoal/80">{r.rightForYou.closing}</p>
-            <p className="mt-3 text-lg font-semibold text-brand-blue">{r.rightForYou.strong}</p>
-          </Reveal>
-          <div>
-            <Reveal>
-              <p className="font-semibold">{r.rightForYou.lead}</p>
-            </Reveal>
-            <ul className="mt-4 space-y-3">
-              {r.rightForYou.items.map((item, i) => (
-                <li key={item}>
-                  <Reveal delay={i * 0.05} className="flex items-start gap-3 rounded-xl bg-brand-mist px-5 py-4">
-                    <Check />
-                    <span>{item}</span>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        {/* Heading + intro copy now sit ABOVE the cards */}
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow">Is this you?</p>
+          <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-5xl">{r.rightForYou.title}</h2>
+          <p className="mt-6 text-lg text-brand-charcoal/85">{r.rightForYou.intro}</p>
+          <p className="mt-6 font-semibold">{r.rightForYou.lead}</p>
+        </Reveal>
+
+        {/* Cards: same layout + hover as "What Working Together Looks Like",
+            but hover is ReHealth green #357B58 (brand-green) with white text */}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {r.rightForYou.items.map((item, i) => (
+            <li key={item}>
+              <Reveal delay={(i % 3) * 0.1} className="group h-full rounded-3xl bg-brand-paper p-7 transition duration-300 hover:bg-brand-green hover:text-white">
+                <span className="text-brand-green transition-colors duration-300 group-hover:text-white">
+                  <Check />
+                </span>
+                <p className="mt-3 text-brand-charcoal/80 group-hover:text-white">{item}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+
+        {/* Closing copy stays BELOW the cards */}
+        <Reveal className="mt-10 max-w-3xl">
+          <p className="text-brand-charcoal/80">{r.rightForYou.closing}</p>
+          <p className="mt-3 text-xl font-semibold text-brand-blue">{r.rightForYou.strong}</p>
+        </Reveal>
       </Section>
 
       {/* What makes it different */}
@@ -126,7 +130,8 @@ export default function RebuildPage() {
             <p key={t} className="mt-4 text-lg text-brand-charcoal/85">{t}</p>
           ))}
         </Reveal>
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* CHANGED: md:grid-cols-3 → md:grid-cols-2 so the four cards sit in a 2×2 grid */}
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {r.different.points.map((pt, i) => (
             <li key={pt.title}>
               <Reveal delay={i * 0.1} className="h-full rounded-3xl border-t-4 border-brand-copper bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
@@ -178,22 +183,27 @@ export default function RebuildPage() {
         </Reveal>
       </Section>
 
-      {/* Ready */}
-      <section className="relative overflow-hidden bg-brand-blue py-24 text-center text-white sm:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-brand-green/25 blur-3xl" />
-        <div className="container-x relative">
-          <Reveal>
-            <h2 className="mx-auto max-w-3xl text-4xl font-bold sm:text-5xl">{r.ready.title}</h2>
-            <div className="mx-auto mt-6 max-w-2xl space-y-4 text-lg text-white/85">
-              {r.ready.paras.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-              <p className="font-semibold text-white">{r.ready.strong}</p>
-            </div>
-            <div className="mt-9">
-              <Button href="/contact" variant="white">{CTA.book}</Button>
-            </div>
-          </Reveal>
+      {/* Final CTA – Robert's standard CTA (styles live in app/globals.css under ".rh-cta") */}
+      <section className="rh-cta" aria-labelledby="rh-cta-title">
+        <div className="rh-cta-inner">
+          {/* Each .ln span is one line of the heading on desktop (forced two-line heading) */}
+          <h2 id="rh-cta-title">
+            <span className="ln">Ready to Become the Man</span>{" "}
+            <span className="ln">You Want to Be?</span>
+          </h2>
+          <p>
+            You don’t need to have everything figured out before you start. If you’re ready to make meaningful changes but aren’t sure where to begin, let’s talk. Together, we can identify what matters most right now and find the next small step forward.
+          </p>
+          {/* Opens the booking calendar in a new tab; sr-only text is for screen readers */}
+          <a
+            className="rh-cta-btn"
+            href="https://calendar.app.google/Prtrgbvwg7ScD4Cz7"
+            target="_blank"
+            rel="noopener"
+          >
+            Book a Win Streak Strategy Call
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </section>
     </>
