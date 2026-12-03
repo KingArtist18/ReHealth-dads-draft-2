@@ -129,8 +129,7 @@ export default function CardCarousel() {
     <section className="overflow-hidden bg-brand-paper py-20 sm:py-28" aria-labelledby="carousel-title">
       <div className="container-x">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow">Start here</p>
-          <h2 id="carousel-title" className="mt-3 text-4xl font-bold text-brand-blue sm:text-5xl">{HOME.cardsIntro.title}</h2>
+          <h2 id="carousel-title" className="mt-3 text-4xl font-semibold text-brand-blue sm:text-5xl">{HOME.cardsIntro.title}</h2>
           <p className="mt-4 text-lg text-brand-charcoal/80">{HOME.cardsIntro.intro}</p>
         </Reveal>
       </div>
@@ -194,7 +193,7 @@ export default function CardCarousel() {
                 <div className="pointer-events-none absolute right-6 top-6 text-white/25">
                   <CardIcon kind={card.icon} />
                 </div>
-                <h3 className="text-2xl font-bold sm:text-3xl">{card.title}</h3>
+                <h3 className="text-2xl font-semibold sm:text-3xl">{card.title}</h3>
                 <p className="mt-2 text-base text-white/90">{card.teaser}</p>
 
                 <AnimatePresence initial={false}>

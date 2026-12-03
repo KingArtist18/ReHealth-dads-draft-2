@@ -24,7 +24,8 @@ body {
   .btn-blue { @apply bg-brand-blue text-white hover:bg-brand-blue-deep hover:-translate-y-0.5 shadow-soft; }
   .btn-white { @apply bg-white text-brand-blue hover:bg-brand-mist hover:-translate-y-0.5; }
   .btn-ghost { @apply border border-white/60 text-white hover:bg-white/10; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-brand-copper; }
+  /* Copper eyebrows removed per client brief (2026-12). Class retained as a no-op so any missed usage renders nothing distinctive. */
+  .eyebrow { /* intentionally empty */ }
 }
 
 @media (prefers-reduced-motion: reduce) {

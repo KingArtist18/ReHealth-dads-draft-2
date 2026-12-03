@@ -12,19 +12,16 @@ export const metadata: Metadata = {
   description: REBUILD.heroTagline,
 };
 
-function Check() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
-    </svg>
-  );
-}
-
 export default function RebuildPage() {
   const r = REBUILD;
+
+  // Split the "right for you" items: first six in the grid, seventh full-width below
+  const rfyGridItems = r.rightForYou.items.slice(0, 6);
+  const rfyFullWidthItem = r.rightForYou.items[6];
+
   return (
     <>
-      <PageHero eyebrow="Coaching for fathers" title={r.title} subtitle={r.heroTagline}>
+      <PageHero title={r.title} subtitle={r.heroTagline}>
         <div className="max-w-2xl space-y-4 text-white/85">
           {r.heroBody.map((t) => (
             <p key={t}>{t}</p>
@@ -40,8 +37,7 @@ export default function RebuildPage() {
       <Section tone="white">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
-            <p className="eyebrow">The first step</p>
-            <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-4xl">{r.strategyCall.title}</h2>
+            <h2 className="mt-3 text-3xl font-semibold text-brand-blue sm:text-4xl">{r.strategyCall.title}</h2>
             <p className="mt-5 text-lg">{r.strategyCall.intro}</p>
             {r.strategyCall.paras.map((t) => (
               <p key={t} className="mt-4 text-brand-charcoal/80">{t}</p>
@@ -72,8 +68,7 @@ export default function RebuildPage() {
       {/* Bridge */}
       <Section tone="paper">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">Your whole life, connected</p>
-          <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-5xl">{r.bridge.title}</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-brand-blue sm:text-5xl">{r.bridge.title}</h2>
           <div className="mt-6 space-y-4 text-lg text-brand-charcoal/85">
             {r.bridge.paras.map((t) => (
               <p key={t}>{t}</p>
@@ -90,47 +85,54 @@ export default function RebuildPage() {
 
       {/* Right for you */}
       <Section tone="white">
-        {/* Heading + intro copy now sit ABOVE the cards */}
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">Is this you?</p>
-          <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-5xl">{r.rightForYou.title}</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-brand-blue sm:text-5xl">{r.rightForYou.title}</h2>
           <p className="mt-6 text-lg text-brand-charcoal/85">{r.rightForYou.intro}</p>
           <p className="mt-6 font-semibold">{r.rightForYou.lead}</p>
         </Reveal>
 
-        {/* Cards: same layout + hover as "What Working Together Looks Like",
-            but hover is ReHealth green #357B58 (brand-green) with white text */}
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {r.rightForYou.items.map((item, i) => (
+        {/* First six cards: 2 columns × 3 rows. No checkmarks. Green hover retained. */}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+          {rfyGridItems.map((item, i) => (
             <li key={item}>
-              <Reveal delay={(i % 3) * 0.1} className="group h-full rounded-3xl bg-brand-paper p-7 transition duration-300 hover:bg-brand-green hover:text-white">
-                <span className="text-brand-green transition-colors duration-300 group-hover:text-white">
-                  <Check />
-                </span>
-                <p className="mt-3 text-brand-charcoal/80 group-hover:text-white">{item}</p>
+              <Reveal
+                delay={(i % 2) * 0.1}
+                className="group h-full rounded-3xl bg-brand-paper p-7 transition duration-300 hover:bg-brand-green hover:text-white"
+              >
+                <p className="text-brand-charcoal/80 group-hover:text-white">{item}</p>
               </Reveal>
             </li>
           ))}
         </ul>
 
-        {/* Closing copy stays BELOW the cards */}
-        <Reveal className="mt-10 max-w-3xl">
-          <p className="text-brand-charcoal/80">{r.rightForYou.closing}</p>
-          <p className="mt-3 text-xl font-semibold text-brand-blue">{r.rightForYou.strong}</p>
+        {/* Seventh card: full width, centered, Poppins SemiBold, ReHealth green text.
+            Hover flips to green bg + white text as with the other six. */}
+        {rfyFullWidthItem && (
+          <Reveal className="mt-6">
+            <div className="group h-full rounded-3xl bg-brand-paper p-7 text-center transition duration-300 hover:bg-brand-green">
+              <p className="font-semibold text-brand-green group-hover:text-white">
+                {rfyFullWidthItem}
+              </p>
+            </div>
+          </Reveal>
+        )}
+
+        {/* Closing copy: 32px (mt-8) above. Charcoal #222222. Sentence 1 regular, sentence 2 semibold. */}
+        <Reveal className="mt-8 max-w-3xl">
+          <p className="text-brand-charcoal">{r.rightForYou.closing}</p>
+          <p className="mt-3 font-semibold text-brand-charcoal">{r.rightForYou.strong}</p>
         </Reveal>
       </Section>
 
       {/* What makes it different */}
       <Section tone="paper">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">A different approach</p>
-          <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-5xl">{r.different.title}</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-brand-blue sm:text-5xl">{r.different.title}</h2>
           <p className="mt-6 text-xl font-semibold">{r.different.lead}</p>
           {r.different.paras.map((t) => (
             <p key={t} className="mt-4 text-lg text-brand-charcoal/85">{t}</p>
           ))}
         </Reveal>
-        {/* CHANGED: md:grid-cols-3 → md:grid-cols-2 so the four cards sit in a 2×2 grid */}
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {r.different.points.map((pt, i) => (
             <li key={pt.title}>
@@ -149,8 +151,7 @@ export default function RebuildPage() {
       {/* Working together */}
       <Section tone="white">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">How it works day to day</p>
-          <h2 className="mt-3 text-3xl font-bold text-brand-blue sm:text-5xl">{r.together.title}</h2>
+          <h2 className="mt-3 text-3xl font-semibold text-brand-blue sm:text-5xl">{r.together.title}</h2>
           <p className="mt-6 text-lg text-brand-charcoal/85">{r.together.intro}</p>
         </Reveal>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -172,8 +173,7 @@ export default function RebuildPage() {
       {/* Journey */}
       <Section tone="ink">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow">The path</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-5xl">{r.journey.title}</h2>
+          <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">{r.journey.title}</h2>
           <p className="mt-6 text-lg text-white/85">{r.journey.intro}</p>
           <p className="mt-4 font-semibold">{r.journey.lead}</p>
         </Reveal>
@@ -183,10 +183,9 @@ export default function RebuildPage() {
         </Reveal>
       </Section>
 
-      {/* Final CTA – Robert's standard CTA (styles live in app/globals.css under ".rh-cta") */}
+      {/* Final CTA */}
       <section className="rh-cta" aria-labelledby="rh-cta-title">
         <div className="rh-cta-inner">
-          {/* Each .ln span is one line of the heading on desktop (forced two-line heading) */}
           <h2 id="rh-cta-title">
             <span className="ln">Ready to Become the Man</span>{" "}
             <span className="ln">You Want to Be?</span>
@@ -194,7 +193,6 @@ export default function RebuildPage() {
           <p>
             You don’t need to have everything figured out before you start. If you’re ready to make meaningful changes but aren’t sure where to begin, let’s talk. Together, we can identify what matters most right now and find the next small step forward.
           </p>
-          {/* Opens the booking calendar in a new tab; sr-only text is for screen readers */}
           <a
             className="rh-cta-btn"
             href="https://calendar.app.google/Prtrgbvwg7ScD4Cz7"

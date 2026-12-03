@@ -19,7 +19,7 @@ export default function Hero() {
 
       <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div>
-          <h1 className="text-5xl font-bold leading-[1.05] sm:text-6xl xl:text-7xl">
+          <h1 className="text-5xl font-semibold leading-[1.05] sm:text-6xl xl:text-7xl">
             {words.map((word, i) => (
               <span key={i} className="mr-3 inline-block overflow-hidden align-bottom">
                 <motion.span

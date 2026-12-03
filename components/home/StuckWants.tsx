@@ -29,8 +29,7 @@ export default function StuckWants() {
 
         <div>
           <Reveal>
-            <p className="eyebrow">The real problem</p>
-            <h2 className="mt-3 text-4xl font-bold text-brand-blue">What keeps good dads stuck</h2>
+            <h2 className="mt-3 text-4xl font-semibold text-brand-blue">What keeps good dads stuck</h2>
           </Reveal>
           <ul className="mt-8">
             {HOME.stuckPoints.map((p, i) => (
@@ -44,7 +43,7 @@ export default function StuckWants() {
           </ul>
 
           <Reveal className="mt-10">
-            <h2 className="text-4xl font-bold text-brand-blue">What you really want</h2>
+            <h2 className="text-4xl font-semibold text-brand-blue">What you really want</h2>
             <p className="mt-3 text-brand-charcoal/75">You don’t need a new life. You want to show up as the dad you already know you can be.</p>
           </Reveal>
           <ul className="mt-6 grid gap-4 sm:grid-cols-3">
