@@ -15,6 +15,7 @@ const config: Config = {
           charcoal: "#222222",
           mist: "#EEF3F8",
           paper: "#F7F8FA",
+          card: "#F3F5F6", // Added for Paul's light grey spec
         },
       },
       fontFamily: { sans: ["var(--font-poppins)", "system-ui", "sans-serif"] },
@@ -25,7 +26,7 @@ const config: Config = {
       keyframes: {
         float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
         shimmer: { "100%": { transform: "translateX(100%)" } },
-        marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
+        marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } }, 
       },
       animation: { float: "float 7s ease-in-out infinite", marquee: "marquee 40s linear infinite" },
     },
