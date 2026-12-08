@@ -128,8 +128,8 @@ export default function CardCarousel() {
   return (
     <section className="overflow-hidden bg-brand-paper py-20 sm:py-28" aria-labelledby="carousel-title">
       <div className="container-x">
-        <Reveal className="max-w-2xl">
-          <h2 id="carousel-title" className="mt-3 text-4xl font-semibold text-brand-blue sm:text-5xl">{HOME.cardsIntro.title}</h2>
+        <Reveal className="measure">
+          <h2 id="carousel-title" className="type-h2 mt-3 text-brand-blue">{HOME.cardsIntro.title}</h2>
           <p className="mt-4 text-lg text-brand-charcoal/80">{HOME.cardsIntro.intro}</p>
         </Reveal>
       </div>

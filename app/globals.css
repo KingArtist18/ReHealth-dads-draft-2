@@ -19,15 +19,34 @@ body {
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper; }
+  .btn { @apply font-sans inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper; }
   .btn-green { @apply bg-brand-green text-white hover:bg-brand-green-deep hover:-translate-y-0.5 shadow-soft; }
   .btn-blue { @apply bg-brand-blue text-white hover:bg-brand-blue-deep hover:-translate-y-0.5 shadow-soft; }
   .btn-white { @apply bg-white text-brand-blue hover:bg-brand-mist hover:-translate-y-0.5; }
   .btn-ghost { @apply border border-white/60 text-white hover:bg-white/10; }
-  /* Copper eyebrows removed per client brief (2026-12). Class retained as a no-op so any missed usage renders nothing distinctive. */
-  .eyebrow {
-    /* intentionally empty */
-  }
+
+  /* ================================================================
+     APPROVED TYPOGRAPHY (Robert's spec, Ticket #3). Single source of truth:
+     change a size here and it updates on every page.
+     ================================================================ */
+  /* Page / hero headline: Instrument Serif Regular, ALL CAPS, ~100px, line-height 1.0 (40px on phones) */
+  .type-h1 { @apply font-display font-normal uppercase; font-size: clamp(40px, 7.5vw, 100px); line-height: 1; }
+  /* Section headings: same family and case, scaled so they stay on ONE line on desktop where space permits */
+  .type-h2 { @apply font-display font-normal uppercase; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.05; }
+  /* Same as .type-h2 but for headings that sit in a half-width column */
+  .type-h2-col { @apply font-display font-normal uppercase; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; }
+  /* Tagline: Poppins ~22px */
+  .type-tagline { font-size: 22px; line-height: 1.35; }
+  /* Italic accent line: Instrument Serif italic ~33px */
+  .type-accent { @apply font-display font-normal italic; font-size: 33px; line-height: 1.15; }
+  /* Nav links: Poppins 15px */
+  .type-nav { font-size: 15px; }
+  /* Green "Get the Free Guide" blob: Poppins SemiBold 23px */
+  .type-blob { font-size: 23px; line-height: 1.15; @apply font-semibold; }
+  /* Form titles: Poppins SemiBold 16px (ready for the Free Guide / Contact forms) */
+  .type-form-title { font-size: 16px; @apply font-semibold; }
+  /* Keeps body copy at a readable line length when the heading above it spans the full width */
+  .measure > :not(h1):not(h2) { max-width: 48rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

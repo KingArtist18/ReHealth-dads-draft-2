@@ -13,7 +13,7 @@ export default function WritingPage() {
       <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[var(--accent)]">
         Writing
       </p>
-      <h1 className="text-4xl font-bold md:text-5xl">
+      <h1 className="type-h1">
         Notes from the trenches of dad health.
       </h1>
       <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">

@@ -20,8 +20,8 @@ export default function WinTracker() {
     <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue to-brand-blue-ink py-20 text-white sm:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-brand-green/25 blur-3xl" />
       <div className="container-x relative">
-      <Reveal className="max-w-2xl">
-        <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">One small win at a time</h2>
+      <Reveal className="measure">
+        <h2 className="type-h2 mt-3">One small win at a time</h2>
         <p className="mt-4 text-lg text-white/85">Progress is a series of steps you can actually keep. Tap a win to check it off.</p>
       </Reveal>
 

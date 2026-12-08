@@ -41,7 +41,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </span>
         <span>· {post.readingTime}</span>
       </div>
-      <h1 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">
+      <h1 className="type-h2 mt-4">
         {post.title}
       </h1>
       <p className="mt-4 text-xl text-[var(--muted)]">{post.excerpt}</p>
