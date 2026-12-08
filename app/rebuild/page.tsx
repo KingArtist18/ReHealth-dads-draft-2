@@ -19,7 +19,7 @@ export default function RebuildPage() {
   const rfyFullWidthItem = r.rightForYou.items[6];
 
   return (
-    <main>
+    <>
       <PageHero title={r.title} subtitle={r.heroTagline}>
         <div className="max-w-2xl space-y-4 text-white/85">
           {r.heroBody.map((t) => (
@@ -110,11 +110,107 @@ export default function RebuildPage() {
         {rfyFullWidthItem && (
           <Reveal className="mt-6">
             <div className="group h-full rounded-xl bg-brand-card p-6 text-center transition duration-200 hover:bg-brand-green">
-              <p className="font-semibold text-brand-green group-hover:text-white">{rfyFullWidthItem}</p>
+              <p className="font-semibold text-brand-green group-hover:text-white">
+                {rfyFullWidthItem}
+              </p>
             </div>
           </Reveal>
         )}
+
+        {/* Closing copy: 32px above. Charcoal #222222. Regular / SemiBold. */}
+        <Reveal className="mt-8 max-w-3xl">
+          <p className="text-brand-charcoal">{r.rightForYou.closing}</p>
+          <p className="mt-3 font-semibold text-brand-charcoal">{r.rightForYou.strong}</p>
+        </Reveal>
       </Section>
-    </main>
+
+      {/* What makes it different */}
+      <Section tone="paper">
+        <Reveal className="measure">
+          <h2 className="type-h2 mt-3 text-brand-blue">{r.different.title}</h2>
+          <p className="mt-6 text-xl font-semibold">{r.different.lead}</p>
+          {r.different.paras.map((t) => (
+            <p key={t} className="mt-4 text-lg text-brand-charcoal/85">{t}</p>
+          ))}
+        </Reveal>
+        <ul className="mt-12 grid gap-6 md:grid-cols-2">
+          {r.different.points.map((pt, i) => (
+            <li key={pt.title}>
+              {/* Card specs: 12px radius, 24px padding, 200ms hover, white bg, 2-3px copper top border */}
+              <Reveal delay={i * 0.1} className="h-full rounded-xl border-t-[3px] border-brand-copper bg-white p-6 shadow-soft transition duration-200 hover:-translate-y-1 hover:shadow-lift">
+                <h3 className="text-lg font-semibold text-brand-blue">{pt.title}</h3>
+                <p className="mt-3 text-brand-charcoal/80">{pt.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        <Reveal className="mt-10 max-w-3xl">
+          <p className="text-xl font-semibold text-brand-charcoal">{r.different.strong}</p>
+        </Reveal>
+      </Section>
+
+      {/* Working together */}
+      <Section tone="white">
+        <Reveal className="measure">
+          <h2 className="type-h2 mt-3 text-brand-blue">{r.together.title}</h2>
+          <p className="mt-6 text-lg text-brand-charcoal/85">{r.together.intro}</p>
+        </Reveal>
+        
+        {/* Grid: md:grid-cols-6 allows 3 items on row 1 (col-span-2) and 2 centered on row 2 (col-span-3) */}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 md:grid-cols-6">
+          {r.together.points.map((pt, i) => {
+            const isLastTwo = i >= 3;
+            return (
+              <li key={pt.title} className={isLastTwo ? "md:col-span-3" : "md:col-span-2"}>
+                {/* Card specs: 12px radius, 24px padding, 200ms hover, #F3F5F6 bg. Numbers removed. */}
+                <Reveal delay={(i % 3) * 0.1} className="group h-full rounded-xl bg-brand-card p-6 transition duration-200 hover:bg-brand-blue hover:text-white">
+                  <h3 className="text-lg font-semibold text-brand-blue group-hover:text-white">{pt.title}</h3>
+                  <p className="mt-3 text-brand-charcoal/80 group-hover:text-white/90">{pt.text}</p>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+        
+        <Reveal className="mt-10 max-w-3xl">
+          <p className="text-xl font-semibold text-brand-charcoal">{r.together.strong}</p>
+        </Reveal>
+      </Section>
+
+      {/* Journey */}
+      <Section tone="ink">
+        <Reveal className="measure">
+          <h2 className="type-h2 mt-3">{r.journey.title}</h2>
+          <p className="mt-6 text-lg text-white/85">{r.journey.intro}</p>
+          <p className="mt-4 font-semibold">{r.journey.lead}</p>
+        </Reveal>
+        <Journey />
+        <Reveal className="mt-12 max-w-3xl">
+          <p className="text-xl font-semibold">{r.journey.strong}</p>
+        </Reveal>
+      </Section>
+
+      {/* Final CTA */}
+      <section className="rh-cta" aria-labelledby="rh-cta-title">
+        <div className="rh-cta-inner">
+          <h2 id="rh-cta-title">
+            <span className="ln">Ready to Become the Man</span>{" "}
+            <span className="ln">You Want to Be?</span>
+          </h2>
+          <p>
+            You don’t need to have everything figured out before you start. If you’re ready to make meaningful changes but aren’t sure where to begin, let’s talk. Together, we can identify what matters most right now and find the next small step forward.
+          </p>
+          <a
+            className="rh-cta-btn"
+            href="https://calendar.app.google/Prtrgbvwg7ScD4Cz7"
+            target="_blank"
+            rel="noopener"
+          >
+            Book a Win Streak Strategy Call
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
