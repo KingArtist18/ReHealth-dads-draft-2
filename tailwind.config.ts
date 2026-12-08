@@ -18,7 +18,10 @@ const config: Config = {
           card: "#F3F5F6", // Added for Paul's light grey spec
         },
       },
-      fontFamily: { sans: ["var(--font-poppins)", "system-ui", "sans-serif"] },
+      fontFamily: {
+        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        display: ["var(--font-instrument)", "Georgia", "serif"],
+      },
       boxShadow: {
         soft: "0 10px 40px -12px rgba(14,43,73,0.25)",
         lift: "0 24px 60px -20px rgba(14,43,73,0.4)",

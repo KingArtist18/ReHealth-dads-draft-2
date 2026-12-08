@@ -11,7 +11,7 @@ export default function RebuildTeaser() {
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-copper/25 blur-3xl" />
             <div className="relative">
               <p className="eyebrow !text-white/80">Coaching</p>
-              <h2 className="mt-3 text-4xl font-bold sm:text-5xl">{REBUILD.title}</h2>
+              <h2 className="type-h2-col mt-3">{REBUILD.title}</h2>
               <p className="mt-4 text-lg text-white/90">{REBUILD.heroTagline}</p>
               <p className="mt-4 text-white/85">{REBUILD.heroBody[1]}</p>
               <div className="mt-8">

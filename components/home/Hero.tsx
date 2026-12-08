@@ -19,7 +19,7 @@ export default function Hero() {
 
       <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div>
-          <h1 className="text-5xl font-semibold leading-[1.05] sm:text-6xl xl:text-7xl">
+          <h1 className="type-h1">
             {words.map((word, i) => (
               <span key={i} className="mr-3 inline-block overflow-hidden align-bottom">
                 <motion.span
@@ -49,8 +49,8 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
           >
-            <p className="text-2xl font-medium">{HOME.hero.message}</p>
-            <p className="mt-3 inline-block rounded-md bg-brand-green px-4 py-1.5 text-lg font-medium italic">
+            <p className="type-tagline font-medium">{HOME.hero.message}</p>
+            <p className="type-accent mt-3 inline-block rounded-md bg-brand-green px-4 py-1.5">
               {HOME.hero.philosophy}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ export default function Hero() {
           </div>
           <Link
             href="/free-guide"
-            className="absolute -bottom-6 -left-4 grid h-32 w-32 animate-float place-items-center rounded-full bg-brand-green text-center text-sm font-semibold leading-tight shadow-lift transition hover:scale-105 hover:bg-brand-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper sm:-left-10"
+            className="absolute type-blob -bottom-8 -left-4 grid h-44 w-44 animate-float place-items-center rounded-full bg-brand-green text-center shadow-lift transition hover:scale-105 hover:bg-brand-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-copper sm:-left-12"
           >
             <span>Get the<br />Free Guide</span>
           </Link>

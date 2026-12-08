@@ -57,7 +57,7 @@ export default function AboutPage() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[var(--accent)]">
             Meet Paul
           </p>
-          <h1 className="text-4xl font-bold leading-tight md:text-5xl">
+          <h1 className="type-h1">
             A dad who got tired of being tired.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[var(--muted)]">
@@ -83,7 +83,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-24">
-        <h2 className="text-3xl font-bold">The story</h2>
+        <h2 className="type-h2">The story</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {[
             {
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-24">
-        <h2 className="text-3xl font-bold">The talks</h2>
+        <h2 className="type-h2">The talks</h2>
         <div className="mt-8 space-y-4">
           {talks.map((talk) => (
             <div
@@ -140,7 +140,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-24">
-        <h2 className="text-3xl font-bold">The credentials</h2>
+        <h2 className="type-h2">The credentials</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {credentials.map((c) => (
             <li
