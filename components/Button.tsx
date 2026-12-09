@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "green" | "blue" | "white" | "ghost";
+type Variant = "green" | "blue" | "white" | "ghost" | "cta";
 
 const STYLES: Record<Variant, string> = {
   green: "btn btn-green",
   blue: "btn btn-blue",
   white: "btn btn-white",
   ghost: "btn btn-ghost",
+  cta: "btn btn-cta",
 };
 
 type Props = {

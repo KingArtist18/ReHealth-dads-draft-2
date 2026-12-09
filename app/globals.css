@@ -24,6 +24,9 @@ body {
   .btn-blue { @apply bg-brand-blue text-white hover:bg-brand-blue-deep hover:-translate-y-0.5 shadow-soft; }
   .btn-white { @apply bg-white text-brand-blue hover:bg-brand-mist hover:-translate-y-0.5; }
   .btn-ghost { @apply border border-white/60 text-white hover:bg-white/10; }
+  /* Standard CTA button (matches the approved .rh-cta-btn): pill, 52px tall, 28px side padding, SemiBold 16px,
+     blue with a green hover and no resting shadow. */
+  .btn-cta { @apply min-h-[52px] bg-brand-blue px-7 py-3 text-base text-center text-white shadow-none hover:bg-brand-green hover:shadow-[0_6px_18px_rgba(53,123,88,0.25)] active:scale-[0.97]; }
 
   /* ================================================================
      APPROVED TYPOGRAPHY (Robert's spec, Ticket #3). Single source of truth:
