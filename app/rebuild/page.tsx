@@ -7,6 +7,53 @@ import BridgeExplorer from "@/components/rebuild/BridgeExplorer";
 import Journey from "@/components/rebuild/Journey";
 import { CTA, REBUILD } from "@/lib/content";
 
+/** Icons for the three "Together we will explore" items (same order as REBUILD.strategyCall.explore). */
+const ICON_PROPS = {
+  viewBox: "0 0 24 24",
+  className: "h-6 w-6",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+/** Target: which areas need the most attention */
+function TargetIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Arrows in a loop: what you would like to change */
+function ChangeIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5" />
+      <path d="M4 4v4.5h4.5" />
+      <path d="M4 13a8 8 0 0 0 14.3 4.5l1.7-2" />
+      <path d="M20 20v-4.5h-4.5" />
+    </svg>
+  );
+}
+
+/** Mountain: what has made lasting progress difficult */
+function ObstacleIcon() {
+  return (
+    <svg {...ICON_PROPS}>
+      <path d="M3 19l6-11 4 7 2.5-4L21 19H3Z" />
+      <path d="M7.5 13.5l1.5-1.5 1.5 1.5" />
+    </svg>
+  );
+}
+
+const EXPLORE_ICONS = [TargetIcon, ChangeIcon, ObstacleIcon];
+
 export const metadata: Metadata = {
   title: "The ReHealth ReBuild",
   description: REBUILD.heroTagline,
@@ -37,30 +84,43 @@ export default function RebuildPage() {
         <Reveal>
           <h2 className="type-h2 mt-3 text-brand-blue">{r.strategyCall.title}</h2>
         </Reveal>
-        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left: copy. All paragraphs share one style; the closing line and button follow the page-wide pattern. */}
           <Reveal>
-            <p className="text-lg">{r.strategyCall.intro}</p>
-            {r.strategyCall.paras.map((t) => (
-              <p key={t} className="mt-4 text-brand-charcoal/80">{t}</p>
-            ))}
-            <p className="mt-5 text-lg font-semibold text-brand-blue">{r.strategyCall.strong}</p>
-            <div className="mt-7">
-              <Button href="/contact" variant="blue">{CTA.book}</Button>
+            <div className="space-y-4 text-lg text-brand-charcoal/85">
+              <p>{r.strategyCall.intro}</p>
+              {r.strategyCall.paras.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
+            <p className="mt-6 text-xl font-semibold text-brand-blue">{r.strategyCall.strong}</p>
+            <div className="mt-8">
+              <Button href="/contact" variant="green" className="w-full sm:w-auto">{CTA.book}</Button>
             </div>
           </Reveal>
-          <div>
+
+          {/* Right: the three cards stretch to the height of the copy so both columns end together */}
+          <div className="flex flex-col">
             <Reveal>
-              <p className="font-semibold text-brand-charcoal">{r.strategyCall.exploreLead}</p>
+              <p className="text-lg font-semibold text-brand-charcoal">{r.strategyCall.exploreLead}</p>
             </Reveal>
-            <ul className="mt-4 space-y-4">
-              {r.strategyCall.explore.map((item, i) => (
-                <li key={item}>
-                  <Reveal delay={i * 0.1} className="flex items-start gap-4 rounded-xl border border-brand-mist bg-brand-paper p-6 shadow-soft">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-blue text-sm font-bold text-white">{i + 1}</span>
-                    <p className="pt-1.5 font-medium">{item}</p>
-                  </Reveal>
-                </li>
-              ))}
+            <ul className="mt-4 flex flex-1 flex-col gap-4">
+              {r.strategyCall.explore.map((item, i) => {
+                const Icon = EXPLORE_ICONS[i] ?? TargetIcon;
+                return (
+                  <li key={item} className="flex-1">
+                    <Reveal
+                      delay={i * 0.1}
+                      className="flex h-full items-center gap-5 rounded-xl border border-brand-mist bg-brand-paper p-6 shadow-sm transition duration-200 hover:border-brand-blue/30"
+                    >
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-blue/10 text-brand-blue">
+                        <Icon />
+                      </span>
+                      <p className="font-medium">{item}</p>
+                    </Reveal>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>
