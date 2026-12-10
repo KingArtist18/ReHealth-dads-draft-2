@@ -186,7 +186,7 @@ export default function RebuildPage() {
 
       {/* What makes it different */}
       <Section tone="paper">
-        <Reveal className="measure">
+        <Reveal>
           <h2 className="type-h2 mt-3 text-brand-blue">{r.different.title}</h2>
           <p className="mt-6 text-xl font-semibold">{r.different.lead}</p>
           {r.different.paras.map((t) => (
@@ -204,7 +204,7 @@ export default function RebuildPage() {
             </li>
           ))}
         </ul>
-        <Reveal className="mt-10 max-w-3xl">
+        <Reveal className="mt-10">
           <p className="text-xl font-semibold text-brand-charcoal">{r.different.strong}</p>
         </Reveal>
       </Section>
