@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
 import BridgeExplorer from "@/components/rebuild/BridgeExplorer";
 import Journey from "@/components/rebuild/Journey";
+import ClosingCTA from "@/components/home/ClosingCTA";
 import { CTA, REBUILD } from "@/lib/content";
 
 /** Icons for the three "Together we will explore" items (same order as REBUILD.strategyCall.explore). */
@@ -250,27 +251,14 @@ export default function RebuildPage() {
         </Reveal>
       </Section>
 
-      {/* Final CTA */}
-      <section className="rh-cta" aria-labelledby="rh-cta-title">
-        <div className="rh-cta-inner">
-          <h2 id="rh-cta-title">
-            <span className="ln">Ready to Become the Man</span>{" "}
-            <span className="ln">You Want to Be?</span>
-          </h2>
-          <p>
-            You don’t need to have everything figured out before you start. If you’re ready to make meaningful changes but aren’t sure where to begin, let’s talk. Together, we can identify what matters most right now and find the next small step forward.
-          </p>
-          <a
-            className="rh-cta-btn"
-            href="https://calendar.app.google/Prtrgbvwg7ScD4Cz7"
-            target="_blank"
-            rel="noopener"
-          >
-            Book a Win Streak Strategy Call
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </div>
-      </section>
+      {/* Final CTA: same component and design as the homepage closing CTA (Ticket #9) */}
+      <ClosingCTA
+        headline="Ready to Become the Man You Want to Be?"
+        text="You don’t need to have everything figured out before you start. If you’re ready to make meaningful changes but aren’t sure where to begin, let’s talk. Together, we can identify what matters most right now and find the next small step forward."
+        buttonLabel="Book a Win Streak Strategy Call"
+        buttonHref="https://calendar.app.google/Prtrgbvwg7ScD4Cz7"
+        guideLink={null}
+      />
     </>
   );
 }
