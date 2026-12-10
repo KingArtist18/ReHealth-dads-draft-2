@@ -149,7 +149,7 @@ export default function RebuildPage() {
         <Reveal className="measure">
           <h2 className="type-h2 mt-3 text-brand-blue">{r.rightForYou.title}</h2>
           <p className="mt-6 text-lg text-brand-charcoal/85">{r.rightForYou.intro}</p>
-          <p className="mt-6 font-semibold">{r.rightForYou.lead}</p>
+          <p className="mt-6 text-lg font-semibold text-brand-charcoal">{r.rightForYou.lead}</p>
         </Reveal>
 
         {/* First six cards: 2 columns × 3 rows. No checkmarks. Green hover. 12px radius, 24px padding, 200ms hover, #F3F5F6 bg */}
@@ -179,8 +179,8 @@ export default function RebuildPage() {
 
         {/* Closing copy: 32px above. Charcoal #222222. Regular / SemiBold. */}
         <Reveal className="mt-8 max-w-3xl">
-          <p className="text-brand-charcoal">{r.rightForYou.closing}</p>
-          <p className="mt-3 font-semibold text-brand-charcoal">{r.rightForYou.strong}</p>
+          <p className="text-lg text-brand-charcoal">{r.rightForYou.closing}</p>
+          <p className="mt-3 text-lg font-semibold text-brand-charcoal">{r.rightForYou.strong}</p>
         </Reveal>
       </Section>
 
